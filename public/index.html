@@ -1,0 +1,64 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Room Translator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">ر</div>
+        <div>
+          <h1>Room Translator</h1>
+          <p>تعريب رومات ديسكورد بسهولة</p>
+        </div>
+      </div>
+      <button id="logout" class="ghost hidden">تسجيل خروج</button>
+    </header>
+    <section id="loginView" class="panel login">
+      <div class="hero-icon">ع</div>
+      <h2>خلّ رومات سيرفرك بالعربي</h2>
+      <p>حدد الرومات اللي تبيها، راجع الترجمة وعدّلها، وبعدها احفظ.</p>
+      <a class="primary linkbtn" href="/auth/discord">الدخول باستخدام Discord</a>
+      <small>ما راح يتغير أي روم قبل موافقتك والضغط على الحفظ.</small>
+    </section>
+    <section id="appView" class="hidden">
+      <section class="panel toolbar">
+        <label for="guild">اختر السيرفر</label>
+        <select id="guild"><option value="">جاري تحميل السيرفرات...</option></select>
+        <div class="tools">
+          <button id="reload" class="ghost">تحديث الرومات</button>
+          <button id="all" class="ghost">تحديد الكل</button>
+          <button id="none" class="ghost">إلغاء التحديد</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="section-head">
+          <div><h2>الرومات الكتابية</h2><p id="textCount">0 روم</p></div>
+          <span class="pill">TEXT</span>
+        </div>
+        <div id="textList" class="channel-list"></div>
+      </section>
+      <section class="panel">
+        <div class="section-head">
+          <div><h2>الرومات الصوتية</h2><p id="voiceCount">0 روم</p></div>
+          <span class="pill">VOICE</span>
+        </div>
+        <div id="voiceList" class="channel-list"></div>
+      </section>
+      <section class="panel bottom">
+        <div><h2>جاهز للتعريب؟</h2><p id="selectedCount">ما حددت أي روم</p></div>
+        <button id="save" class="primary" disabled>تعريب وحفظ</button>
+      </section>
+      <div id="notice" class="notice hidden" role="status"></div>
+    </section>
+    <footer>Room Translator · لا يتم تعديل إلا الرومات اللي تحددها</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
